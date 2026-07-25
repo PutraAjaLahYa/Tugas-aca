@@ -95,6 +95,19 @@
             text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
         }
 
+        /* Huruf i rahasia */
+        #secretLetter {
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.2s ease, color 0.2s ease;
+            user-select: none;
+        }
+
+        #secretLetter:hover {
+            transform: scale(1.2) rotate(5deg);
+            color: #ff4d6d;
+        }
+
         .subtitle {
             font-size: 1rem;
             font-weight: 600;
@@ -189,7 +202,7 @@
             transform: scale(0.98);
         }
 
-        /* Modal Pop-up */
+        /* Modal Pop-up Umum */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -256,6 +269,23 @@
             background: #e0e0e0;
         }
 
+        /* Popup Hadiah Rahasia */
+        .secret-card h2 {
+            color: #2b9348 !important;
+        }
+
+        .highlight-reward {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2b9348;
+            background: #e8f5e9;
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: inline-block;
+            margin: 10px 0 20px 0;
+            border: 1px dashed #2b9348;
+        }
+
         @media (max-width: 480px) {
             h1 {
                 font-size: 2.6rem;
@@ -272,7 +302,8 @@
 
     <div class="card-container">
         <span class="badge">Special For You 🤍</span>
-        <h1>Natasya Aulia Putri</h1>
+        <!-- Huruf 'i' diberi ID khusus untuk efek klik rahasia -->
+        <h1>Natasya Aulia Putr<span id="secretLetter" onclick="showSecretReward()" title="Ada rahasia di sini 🤫">i</span></h1>
         <p class="subtitle">Semangat Menghadapi Seminar Hasil Hari Kamis! 🎓✨</p>
 
         <div class="comfort-box">
@@ -302,13 +333,27 @@
         <button class="btn-cheer" onclick="showLove()">Klik Ini Kalau Butuh Pelukan Online 🤗</button>
     </div>
 
-    <!-- Popup Modal -->
+    <!-- Popup Modal Pelukan -->
     <div class="modal-overlay" id="loveModal">
         <div class="modal-content">
             <div style="font-size: 3rem; margin-bottom: 10px;">💖🌸✨</div>
             <h2>Pelukan Hangat Buat Natasya!</h2>
             <p>Jangan ragu sama kemampuan diri kamu sendiri ya. Semua revisi dan rasa lelah ini sebentar lagi membuahkan hasil indah. Senyum lagi yuk, kita semua ada di sini buat mendoakan yang terbaik buat Natasya Aulia Putri! 🤍</p>
-            <button class="btn-close" onclick="closeModal()">Terima Kasih, Aku Siap! ✨</button>
+            <button class="btn-close" onclick="closeModal('loveModal')">Terima Kasih, Aku Siap! ✨</button>
+        </div>
+    </div>
+
+    <!-- Popup Modal Hadiah Rahasia -->
+    <div class="modal-overlay" id="secretModal">
+        <div class="modal-content secret-card">
+            <div style="font-size: 3.5rem; margin-bottom: 10px;">🎉💸🎁</div>
+            <h2>Kejutan Rahasia Ditemukan!</h2>
+            <p>Wah, jeli banget bisa nemuin tombol rahasia ini! 🥳</p>
+            <div class="highlight-reward">
+                Selamat! Kamu dapat hadiah 100 ribu dari aku! 💵✨
+            </div>
+            <br>
+            <button class="btn-cheer" style="background: linear-gradient(135deg, #2b9348, #55a630);" onclick="closeModal('secretModal')">Asyik, Terima Kasih! 🥳</button>
         </div>
     </div>
 
@@ -375,7 +420,6 @@
         function showLove() {
             document.getElementById('loveModal').classList.add('active');
             
-            // Trigger visual confetti celebration
             confetti({
                 particleCount: 80,
                 spread: 70,
@@ -384,8 +428,21 @@
             });
         }
 
-        function closeModal() {
-            document.getElementById('loveModal').classList.remove('active');
+        // Fungsi Kejutan Hadiah Rahasia (Easter Egg)
+        function showSecretReward() {
+            document.getElementById('secretModal').classList.add('active');
+            
+            // Confetti lebih meriah dengan nuansa warna emas & hijau uang
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.5 },
+                colors: ['#2b9348', '#55a630', '#ffb703', '#ff8fa3', '#ffffff']
+            });
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
         }
     </script>
 </body>
